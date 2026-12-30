@@ -137,7 +137,7 @@
       {title:'ข้อมูลผู้สำรวจและความยินยอม',fields:[
         {key:'dataSource',label:'ประเภทแหล่งข้อมูล',type:'radio',options:['ข้อมูลปฐมภูมิ','ข้อมูลทุติยภูมิ'],required:true,help:'ปฐมภูมิ: ได้จากการสำรวจหรือสัมภาษณ์ · ทุติยภูมิ: ได้จากเวชระเบียนของหน่วยงาน'},
         {key:'surveyor',label:'นักศึกษาที่เก็บข้อมูล',type:'select',options:H_SURVEYOR,required:true},
-        {key:'consent',label:'การให้ความยินยอมในการเก็บข้อมูล',type:'radio',options:['ยินยอมให้ข้อมูล','ไม่ยินยอมให้ข้อมูล'],required:true,help:'หากไม่ยินยอม จะไม่สามารถบันทึกแบบสำรวจได้'}]},
+        {key:'consent',label:'การให้ความยินยอมในการเก็บข้อมูล',type:'radio',options:['ยินยอมให้ข้อมูล','ไม่ยินยอมให้ข้อมูล'],required:true,showWhen:{key:'dataSource',value:'ข้อมูลปฐมภูมิ'},help:'ต้องเลือกเมื่อเก็บข้อมูลจากการสำรวจหรือสัมภาษณ์'}]},
       {title:'ส่วนที่ 1: ข้อมูลทั่วไปครัวเรือน',fields:[
         {key:'houseNo',label:'ข้อ 1. บ้านเลขที่',type:'text',required:true,help:'ระบุบ้านเลขที่ เช่น 45, 102/1'},
         {key:'villageNo',label:'หมู่ที่',type:'select',options:Array.from({length:11},(_,i)=>String(i+1)),required:true,help:'เลือกหมู่บ้านที่ตั้งของครัวเรือน ข้อมูลที่มีอยู่เดิมยังคงเป็นหมู่ 11'},
@@ -191,7 +191,7 @@
         {key:'suggestions',label:'ข้อ 8. ข้อเสนอแนะเพิ่มเติมต่อระบบสุขภาพชุมชน',type:'textarea',help:'พิมพ์ข้อเสนอแนะหรือสิ่งที่อยากให้พัฒนาเพิ่มเติม'}]}
     ];
     const P_SECTIONS=[
-      {title:'แหล่งข้อมูล ผู้สำรวจ และความยินยอม',fields:[{key:'dataSource',label:'ประเภทแหล่งข้อมูล',type:'radio',options:['ข้อมูลปฐมภูมิ','ข้อมูลทุติยภูมิ'],required:true,help:'ปฐมภูมิ: ได้จากการสำรวจหรือสัมภาษณ์ · ทุติยภูมิ: ได้จากเวชระเบียนของหน่วยงาน'},{key:'surveyor',label:'นักศึกษาที่เก็บข้อมูล',type:'select',options:P_SURVEYOR,required:true},{key:'consent',label:'การให้ความยินยอมในการเก็บข้อมูล',type:'radio',options:['ยินยอมให้ข้อมูล','ไม่ยินยอมให้ข้อมูล'],required:true}]},
+      {title:'แหล่งข้อมูล ผู้สำรวจ และความยินยอม',fields:[{key:'dataSource',label:'ประเภทแหล่งข้อมูล',type:'radio',options:['ข้อมูลปฐมภูมิ','ข้อมูลทุติยภูมิ'],required:true,help:'ปฐมภูมิ: ได้จากการสำรวจหรือสัมภาษณ์ · ทุติยภูมิ: ได้จากเวชระเบียนของหน่วยงาน'},{key:'surveyor',label:'นักศึกษาที่เก็บข้อมูล',type:'select',options:P_SURVEYOR,required:true},{key:'consent',label:'การให้ความยินยอมในการเก็บข้อมูล',type:'radio',options:['ยินยอมให้ข้อมูล','ไม่ยินยอมให้ข้อมูล'],required:true,showWhen:{key:'dataSource',value:'ข้อมูลปฐมภูมิ'},help:'ต้องเลือกเมื่อเก็บข้อมูลจากการสำรวจหรือสัมภาษณ์'}]},
       {title:'ส่วนที่ 1: ข้อมูลทั่วไปครัวเรือน',fields:[{key:'houseNo',label:'บ้านเลขที่',type:'select',options:[],required:true,help:'เลือกบ้านเดิมจากรายการ หรือพิมพ์บ้านเลขที่ใหม่ ระบบจะสร้างทะเบียนครัวเรือนขั้นต่ำให้อัตโนมัติ'},{key:'villageNo',label:'หมู่บ้านของบ้านเลขที่ใหม่',type:'select',options:Array.from({length:11},(_,i)=>String(i+1)),required:true,help:'เลือกหมู่บ้านเมื่อบ้านเลขที่นี้ยังไม่มีในรายการ'}]},
       {title:'ส่วนที่ 2: ข้อมูลสมาชิกและทะเบียนบุคคล',fields:[
         {key:'title',label:'ข้อ 1. คำนำหน้า',type:'radio',options:['นาย','นาง','นางสาว','เด็กหญิง','เด็กชาย'],required:true},
@@ -442,7 +442,7 @@
       clearIrrelevantAnswers(data,kind);
       const missing=missingRequired(kind,data);
       if(missing){toast('กรุณาตอบ '+missing,'error');return}
-      if(data.consent!=='ยินยอมให้ข้อมูล'){toast('ต้องได้รับความยินยอมก่อนบันทึกแบบสำรวจ','error');return}
+      if(data.dataSource==='ข้อมูลปฐมภูมิ'&&data.consent!=='ยินยอมให้ข้อมูล'){toast('ต้องได้รับความยินยอมก่อนบันทึกข้อมูลปฐมภูมิ','error');return}
       if(kind==='individual'&&form.dataset.duplicateCheckState==='checking'){toast('กำลังตรวจสอบชื่อซ้ำ กรุณารอสักครู่','error');return}
       if(kind==='individual'&&form.dataset.duplicateCheckState==='duplicate'){toast('พบชื่อซ้ำ กรุณาตรวจสอบข้อมูลก่อนบันทึก','error');return}
       if(kind==='individual'){
